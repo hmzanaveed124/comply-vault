@@ -1,7 +1,9 @@
 import { Metadata } from 'next'
 import { ArrowRight, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
-import { Navigation, Footer, PricingCards } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
+import { PricingCards } from '@/components/PricingCards'
 import { ukPricingContent } from '@/src/content/uk/pricing'
 import { SITE_URL } from '@/lib/site'
 
@@ -90,7 +92,7 @@ export default async function UKPricingPage() {
               </div>
               <div className="md:w-5/12 flex justify-end">
                 <Link
-                  href="/uk/contact"
+                  href="/contact"
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl hover:bg-primary/90 transition-colors"
                 >
                   Contact Sales

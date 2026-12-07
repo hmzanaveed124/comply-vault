@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Navigation, Footer } from '@/components';
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { Button } from '@/components/Button';
 import {
   ArrowRight,
@@ -28,10 +29,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Comply Vault' }],
   alternates: {
     canonical: `${SITE_URL}/features/configurable-compliance-framework`,
-    languages: {
-      'en-US': `${SITE_URL}/features/configurable-compliance-framework`,
-      'x-default': `${SITE_URL}/features/configurable-compliance-framework`,
-    },
   },
   openGraph: {
     title:

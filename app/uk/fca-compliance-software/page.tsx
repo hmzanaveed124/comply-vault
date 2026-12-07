@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Navigation, Footer } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { Button } from '@/components/Button'
 import { 
   ArrowRight, 
@@ -136,22 +137,23 @@ function FAQSection() {
 export default function FCAComplianceSoftwarePage() {
   return (
     <main className="relative">
-      {/* JSON-LD Schema */}
+      {/* Describe the visible page without an unsupported free offer or ratings. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'SoftwareApplication',
-            name: 'Comply Vault',
-            applicationCategory: 'BusinessApplication',
-            operatingSystem: 'Web',
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'GBP',
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/uk/fca-compliance-software#webpage`,
+            url: `${SITE_URL}/uk/fca-compliance-software`,
+            name: metadata.title,
+            description: metadata.description,
+            inLanguage: 'en-GB',
+            isPartOf: {
+              '@type': 'WebSite',
+              name: 'ComplyVault',
+              url: SITE_URL,
             },
-            description: 'FCA compliance software for UK financial services firms. Generate file notes, supervision records, and advice suitability documentation with evidence linking and audit trails.',
           }),
         }}
       />

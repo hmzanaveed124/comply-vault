@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Navigation, Footer } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { CheckCircle2, ArrowRight, CheckCheck, Mail, CalendarClock, FileText } from 'lucide-react'
 import { SITE_URL } from '@/lib/site'
 

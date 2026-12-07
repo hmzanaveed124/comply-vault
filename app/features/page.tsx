@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Fingerprint, History, ShieldCheck, Link2 } from "lucide-react";
-import { Navigation, Footer } from "@/components";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
 import { DemoForm } from "@/components/DemoForm";
 import { HeroProductPanel } from "@/components/homepage/HeroProductPanel";
 import { ProductWindow, StatusPill } from "@/components/homepage/ProductWindow";
