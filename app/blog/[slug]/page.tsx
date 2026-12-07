@@ -189,6 +189,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps): Promi
                 </div>
               )}
 
+              <section className="mt-10 rounded-2xl border border-border bg-card p-6" aria-labelledby="apply-review-title">
+                <h2 id="apply-review-title" className="text-xl font-bold mb-3">Apply this to your review workflow</h2>
+                <p className="text-muted-foreground mb-4">Connect the source material, reviewer decision and follow-up action in a record your team can inspect.</p>
+                <ul className="list-disc pl-5 space-y-3 text-vault-green-600 dark:text-vault-green-400">
+                  <li><Link href="/ria-compliance-software" className="hover:underline">RIA compliance review and supervisory evidence</Link></li>
+                  <li><Link href="/ria-meeting-documentation#review-checklist" className="hover:underline">Client meeting documentation checklist</Link></li>
+                  <li><Link href="/features/configurable-compliance-framework" className="hover:underline">Configure your review framework</Link></li>
+                  <li><Link href="/sample-audit-pack" className="hover:underline">Inspect an illustrative documentation pack</Link></li>
+                </ul>
+              </section>
               <p className="mt-12 pt-8 border-t border-border text-sm text-muted-foreground">
                 {disclaimer}
               </p>

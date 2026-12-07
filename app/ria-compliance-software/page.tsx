@@ -23,10 +23,11 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SITE_URL } from '@/lib/site'
+import { RiaReadingList } from '@/components/RiaReadingList'
 
 export const metadata: Metadata = {
-  title: 'RIA Compliance Software for SEC Exam-Ready Records | Comply Vault',
-  description: 'RIA compliance software and platform with evidence-linked notes, audit trails, and CCO sign-off. Upload meeting recordings and export complete SEC exam-ready audit packs in under 10 minutes.',
+  title: 'RIA Compliance Software & Evidence Review | ComplyVault',
+  description: 'RIA compliance software for source-linked meeting records, supervisory review and CCO sign-off. Inspect evidence and export the documentation behind each decision.',
   keywords: ['RIA compliance software', 'RIA compliance platform', 'RIA compliance tool', 'SEC exam readiness', 'compliance audit trail', 'evidence-linked notes', 'CCO approval', 'investment advisor compliance'],
   authors: [{ name: 'Comply Vault' }],
   alternates: {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'RIA Compliance Software for SEC Exam-Ready Records | Comply Vault',
+    title: 'RIA Compliance Software & Evidence Review | ComplyVault',
     description: 'RIA compliance software and platform with evidence-linked notes, audit trails, and CCO sign-off. Upload meeting recordings and export complete SEC exam-ready audit packs.',
     url: `${SITE_URL}/ria-compliance-software`,
     type: 'website',
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RIA Compliance Software for SEC Exam-Ready Records | Comply Vault',
+    title: 'RIA Compliance Software & Evidence Review | ComplyVault',
     description: 'RIA compliance software and platform with evidence-linked notes, audit trails, and CCO sign-off workflows.',
   },
   robots: {
@@ -489,6 +490,18 @@ export default function RIAComplianceSoftwarePage() {
           </div>
         </section>
 
+        <section className="py-16" aria-labelledby="review-workflow-title">
+          <h2 id="review-workflow-title" className="text-3xl font-bold font-display mb-6">A repeatable review workflow for outsourced CCOs</h2>
+          <p className="text-lg text-muted-foreground mb-6">For each firm, define the review scope, inspect the source evidence, record the decision and track unresolved questions. A retained communication and a completed supervisory review are separate parts of the record.</p>
+          <ol className="list-decimal pl-6 space-y-3 text-muted-foreground mb-8">
+            <li>Agree the clients, dates and supported sources included in the review.</li>
+            <li>Inspect candidate findings alongside their transcript passages and timestamps.</li>
+            <li>Record the reviewer, decision, rationale and any follow-up required.</li>
+            <li>Review the documentation pack and identify missing evidence before export.</li>
+          </ol>
+          <p className="text-muted-foreground mb-8">For a concrete example, explore our <Link href="/ria-meeting-documentation" className="text-vault-green-500 underline">RIA meeting documentation workflow</Link> and <Link href="/sample-audit-pack" className="text-vault-green-500 underline">illustrative documentation pack</Link>.</p>
+          <RiaReadingList />
+        </section>
         {/* FAQs */}
         <FAQSection />
 
@@ -503,8 +516,8 @@ export default function RIAComplianceSoftwarePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                href="#cta" 
-                size="lg" 
+                href="/#cta"
+                size="lg"
                 className="group"
                 eventName="book_demo_click"
                 eventParams={{ location: 'ria_page_bottom' }}

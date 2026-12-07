@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     '/',
     '/ria-compliance-software',
+    '/ria-meeting-documentation',
     '/pricing',
     '/uk',
     '/uk/fca-compliance-software',
