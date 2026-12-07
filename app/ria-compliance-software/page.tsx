@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Navigation, Footer } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { Button } from '@/components/Button'
 import { 
   ArrowRight, 
@@ -137,22 +138,23 @@ function FAQSection() {
 export default function RIAComplianceSoftwarePage() {
   return (
     <main className="relative">
-      {/* JSON-LD Schema */}
+      {/* Describe the visible page without an unsupported free offer or ratings. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'SoftwareApplication',
-            name: 'Comply Vault',
-            applicationCategory: 'BusinessApplication',
-            operatingSystem: 'Web',
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/ria-compliance-software#webpage`,
+            url: `${SITE_URL}/ria-compliance-software`,
+            name: metadata.title,
+            description: metadata.description,
+            inLanguage: 'en-US',
+            isPartOf: {
+              '@type': 'WebSite',
+              name: 'ComplyVault',
+              url: SITE_URL,
             },
-            description: 'SEC exam-ready compliance software for RIAs. Upload meeting recordings, generate audit trails with evidence-linked notes, CCO approval workflows, and complete export packs.',
           }),
         }}
       />

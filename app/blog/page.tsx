@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { BookOpen } from 'lucide-react'
-import { Navigation, Footer } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { BlogPostCard } from '@/components/blog/BlogPostCard'
 import { getAllPosts, getFeaturedPosts } from '@/src/sanity/fetch'
 import { SITE_URL } from '@/lib/site'

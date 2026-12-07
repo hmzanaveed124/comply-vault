@@ -129,6 +129,29 @@ NEXT_PUBLIC_APP_URL=http://localhost:8888
 
 The marketing site (this repo) runs on port 3000, and the app runs on port 8888 locally. All CTAs on the pricing page will link to the app URL configured above.
 
+## SEO verification
+
+The canonical marketing origin is `https://www.complyvault.co`, matching the
+Vercel domain redirect. Keep `lib/site.ts` aligned with that configuration;
+metadata, the generated sitemap and robots file all use it.
+
+US and UK pages have stable URLs in every location. A `?market=us` or
+`?market=uk` selection changes regional pages explicitly. The legacy
+`/fca-compliance-software` URL permanently redirects to the UK solution page.
+
+After `npm run build`, start the production server with `npm start` and run
+`npm run test:seo -- http://localhost:3000` in another terminal. The same check
+can run against a deployment URL. It validates every sitemap page, canonical
+host, reciprocal hreflang cluster, JSON-LD syntax, robots file and regional
+routing. Run routing and assessment regression tests with
+`npx vitest run tests/market-routing.test.ts src/lib/stack-assessment`.
+
+The solution pages describe their visible content with WebPage structured
+data. Software rich-result offers and ratings should only be added when
+accurate, published supporting information exists. Text-to-HTML ratios are
+diagnostic warnings: review useful content, rendering and payload size before
+changing copy solely to satisfy a percentage.
+
 ## 📝 License
 
 MIT

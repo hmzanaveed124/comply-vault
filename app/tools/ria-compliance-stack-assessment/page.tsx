@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Navigation, Footer } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { StackAssessmentApp } from '@/components/stack-assessment/StackAssessmentApp'
 import { SITE_URL } from '@/lib/site'
 

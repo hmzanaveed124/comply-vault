@@ -1,7 +1,9 @@
 import { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { Navigation, Footer, PricingCards } from '@/components'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
+import { PricingCards } from '@/components/PricingCards'
 import { usPricingContent } from '@/src/content/us/pricing'
 import { SITE_URL } from '@/lib/site'
 
