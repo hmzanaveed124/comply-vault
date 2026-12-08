@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 const base = new URL(process.argv[2] || 'http://localhost:3000')
 const canonicalOrigin = 'https://www.complyvault.co'
 const cache = new Map()
+const titles = new Map()
 
 function attributes(tag) {
   return Object.fromEntries(
@@ -34,7 +35,11 @@ async function readPage(url) {
   const meta = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag))
   assert(!meta.some(tag => tag.name === 'robots' && /noindex/i.test(tag.content)), `Noindex in sitemap: ${url}`)
   assert(meta.some(tag => tag.name === 'description' && tag.content?.trim()), `Missing description: ${url}`)
-  assert(/<title>[^<]+<\/title>/i.test(html), `Missing title: ${url}`)
+  const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim()
+  assert(title, `Missing title: ${url}`)
+  assert(!titles.has(title) || titles.get(title) === url, `Duplicate title: ${url} and ${titles.get(title)}`)
+  titles.set(title, url)
+  assert.equal([...html.matchAll(/<h1\b[^>]*>/gi)].length, 1, `Expected one H1: ${url}`)
 
   const alternates = new Map()
   for (const link of links.filter(link => link.rel === 'alternate' && link.hreflang)) {
@@ -87,6 +92,31 @@ for (const [url, page] of cache) {
   }
 }
 
+// Inspect actual rendered links, including navigation, blog content and CTAs.
+// Cache target requests so shared navigation is checked once, not per page.
+const linkErrors = []
+const targets = new Map([...cache].map(([url, page]) => [new URL(url).pathname, Promise.resolve({ status: 200, html: page.html })]))
+for (const [source, page] of cache) {
+  for (const [tag] of page.html.matchAll(/<a\b[^>]*>/gi)) {
+    const href = attributes(tag).href
+    if (!href) continue
+    const target = new URL(href, source)
+    if (target.origin !== canonicalOrigin) continue
+    if (!targets.has(target.pathname)) {
+      targets.set(target.pathname, request(target.pathname).then(({ response, html }) => ({ status: response.status, html })))
+    }
+    const result = await targets.get(target.pathname)
+    if (result.status !== 200) linkErrors.push(`Broken or redirecting link: ${source} → ${href} (${result.status})`)
+    if (target.hash) {
+      const fragment = decodeURIComponent(target.hash.slice(1))
+      const ids = [...result.html.matchAll(/\bid=["']([^"']+)["']/g)].map(([, id]) => id)
+      if (!ids.includes(fragment)) linkErrors.push(`Missing anchor: ${source} → ${href}`)
+    }
+  }
+}
+
+assert.deepEqual(linkErrors, [], 'Internal link errors')
+
 const robots = await request('/robots.txt')
 assert.equal(robots.response.status, 200)
 assert(robots.html.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`), 'Robots sitemap host mismatch')
@@ -99,4 +129,4 @@ for (const path of ['/', '/pricing', '/ria-compliance-software', '/uk', '/uk/pri
 const alias = await request('/fca-compliance-software')
 assert.equal(alias.response.status, 308, 'Legacy FCA URL should redirect permanently')
 assert.equal(new URL(alias.response.headers.get('location'), base).pathname, '/uk/fca-compliance-software')
-console.log(`SEO verification passed: ${urls.length} sitemap pages; canonical URLs, reciprocal language links, JSON-LD, robots and regional routing.`)
+console.log(`SEO verification passed: ${urls.length} sitemap pages; unique titles, single H1s, internal links and anchors, canonical URLs, reciprocal language links, JSON-LD, robots and regional routing.`)

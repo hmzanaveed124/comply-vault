@@ -2,10 +2,12 @@ import { Metadata } from 'next'
 import { Mail, MessageSquare, Clock, Linkedin } from 'lucide-react'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/site'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Comply Vault',
-  description: 'Get in touch with the Comply Vault team.',
+  title: 'Contact ComplyVault | RIA Software Demos & Support',
+  description: 'Contact ComplyVault about RIA compliance review, meeting documentation, security questions and onboarding. Book a workflow demo or email our team.',
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
@@ -42,7 +44,7 @@ const contactMethods = [
 const faqs = [
   {
     question: 'How quickly can I get started?',
-    answer: 'You can book a demo today and be onboarded within a week. Our pilot program includes hands-on setup support.',
+    answer: 'Start with a workflow demo. We will discuss your supported sources, reviewer roles and onboarding needs before agreeing a setup plan.',
   },
   {
     question: 'How do I get started?',
@@ -61,8 +63,9 @@ const faqs = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Navigation />
       {/* Header */}
-      <div className="bg-gradient-to-br from-vault-green-900 via-vault-green-800 to-vault-green-900 py-20">
+      <div className="bg-gradient-to-br from-vault-green-900 via-vault-green-800 to-vault-green-900 pt-32 pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Link 
             href="/"
@@ -104,6 +107,17 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <h2 className="text-3xl font-bold mb-6">Make the walkthrough useful for your firm</h2>
+        <p className="text-lg text-muted-foreground mb-6">Tell us whether you are an adviser, an in-house CCO or an outsourced compliance team. Describe the documentation task you want to improve and the tools you currently use. We can use an illustrative record to walk through the review process.</p>
+        <ul className="list-disc pl-6 space-y-3 text-muted-foreground mb-6">
+          <li>Which meeting recordings or supported sources would you like to review?</li>
+          <li>Who drafts, reviews and finalizes the record?</li>
+          <li>What evidence is difficult to retrieve or connect to a decision today?</li>
+          <li>Which security, access or retention questions should we address?</li>
+        </ul>
+        <p className="text-muted-foreground">Use your first message to describe the workflow; please avoid sending client records or confidential financial information. You can inspect the <Link href="/sample-audit-pack" className="text-vault-green-500 underline">sample documentation pack</Link> and <Link href="/ria-compliance-software" className="text-vault-green-500 underline">RIA compliance software overview</Link> before we speak.</p>
+      </section>
       {/* Response Time */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="bg-muted/30 rounded-2xl p-8 border border-border flex items-center gap-6">
@@ -167,6 +181,7 @@ export default function ContactPage() {
           Book a Demo →
         </Link>
       </div>
+      <Footer />
     </main>
   )
 }

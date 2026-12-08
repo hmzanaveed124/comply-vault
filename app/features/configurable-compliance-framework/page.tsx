@@ -16,7 +16,7 @@ import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title:
-    'Configurable Compliance Framework for RIA Meeting Documentation | ComplyVault',
+    'RIA Review Framework | ComplyVault',
   description:
     'ComplyVault helps compliance teams define what should be captured from adviser-client meetings, including recommendations, disclosures, risks, conflicts, decisions and follow-ups, with evidence links and human review.',
   keywords: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      'Configurable Compliance Framework for RIA Meeting Documentation | ComplyVault',
+      'RIA Review Framework | ComplyVault',
     description:
       'ComplyVault helps compliance teams define what should be captured from adviser-client meetings, with evidence links and human review.',
     url: `${SITE_URL}/features/configurable-compliance-framework`,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      'Configurable Compliance Framework for RIA Meeting Documentation | ComplyVault',
+      'RIA Review Framework | ComplyVault',
     description:
       'Define what meetings should capture. AI drafts structured output with transcript evidence for human review.',
   },

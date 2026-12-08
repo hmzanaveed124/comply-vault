@@ -230,12 +230,9 @@ export function Homepage() {
         <div className="cv-hero-pattern" aria-hidden="true" />
         <div className="cv-container cv-hero-inner">
           <div className="cv-hero-copy">
-            <p className="cv-eyebrow">For SEC and state-registered RIAs</p>
+            <p className="cv-eyebrow">Compliance review software for SEC and state-registered RIAs</p>
             <h1>
-              <span className="sr-only">
-                The context behind the advice. The record behind the decision.
-              </span>
-              <span aria-hidden="true">
+              <span>
                 {[
                   "The context behind the advice.",
                   "The record behind the decision.",
@@ -286,6 +283,23 @@ export function Homepage() {
         </div>
       </section>
       <IntegrationsStrip />
+      <section className="cv-container py-16" aria-labelledby="ria-workflows-title">
+        <h2 id="ria-workflows-title" className="cv-h2">Compliance review, connected to your working day.</h2>
+        <p className="text-muted-foreground max-w-3xl mb-8">Review client conversations, inspect their sources and preserve the decision behind each record. Start with the workflow your firm needs to improve.</p>
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            { href: '/ria-compliance-software', title: 'RIA compliance review', text: 'Explore evidence-linked records and supervisory sign-off for in-house and outsourced CCOs.' },
+            { href: '/ria-meeting-documentation', title: 'Client meeting documentation', text: 'See how a recording becomes a draft note, a reviewed decision and an exportable documentation pack.' },
+            { href: '/features/configurable-compliance-framework', title: 'Your review framework', text: 'Define the recommendations, disclosures, conflicts and follow-ups your team wants to inspect.' },
+          ].map(({ href, title, text }) => (
+            <a key={href} href={href} className="cv-glass p-6 rounded-2xl hover:underline">
+              <h3 className="text-xl font-semibold mb-3">{title}</h3>
+              <p className="text-muted-foreground">{text}</p>
+              <span className="inline-block mt-4">Explore workflow →</span>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="cv-proof-band">
         <div className="cv-container">
           <p className="cv-eyebrow">A record with substance</p>

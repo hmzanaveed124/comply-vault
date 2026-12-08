@@ -5,9 +5,9 @@ import { Homepage } from "@/components/homepage/Homepage";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "ComplyVault | Client Conversations, Follow-Through & Evidence",
+  title: "Compliance Review Software for RIAs | ComplyVault",
   description:
-    "Source-linked records for RIA advisers and CCOs. Inspect transcript evidence, record sign-off and export documentation.",
+    "RIA compliance review software connecting client conversations, transcript evidence and CCO sign-off. Inspect source-linked records and export documentation packs.",
   openGraph: {
     title: "ComplyVault | Better Conversations. Reviewable Evidence.",
     description:

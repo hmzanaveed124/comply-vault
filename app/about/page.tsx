@@ -1,12 +1,13 @@
 import { Metadata } from 'next'
 import { Target, Heart, Zap, Shield, Users, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import Image from 'next/image'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'About Us | Comply Vault',
-  description: 'Learn about the team and mission behind Comply Vault.',
+  title: 'About ComplyVault | RIA Documentation & Review',
+  description: 'Meet the founder of ComplyVault and learn how source-linked documentation, human review and supervisory decisions shape our software for RIA teams.',
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -36,17 +37,18 @@ const values = [
 ]
 
 const stats = [
-  { value: '<10min', label: 'Average review time' },
-  { value: '256-bit', label: 'Encryption standard' },
-  { value: 'SEC 204-2', label: 'Compliance ready' },
-  { value: '6 years', label: 'Default retention' },
+  { value: 'Source', label: 'Inspect transcript evidence' },
+  { value: 'Review', label: 'Correct the draft' },
+  { value: 'Sign off', label: 'Record the decision' },
+  { value: 'Export', label: 'Keep the documentation together' },
 ]
 
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Navigation />
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-vault-green-900 via-vault-green-800 to-vault-green-900 py-24">
+      <div className="bg-gradient-to-br from-vault-green-900 via-vault-green-800 to-vault-green-900 pt-32 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Link 
             href="/"
@@ -74,20 +76,17 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl font-bold text-foreground mb-4">Our Mission</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              RIA compliance officers live in fear of SEC exams. Every client meeting generates 
-              documentation anxiety. We're changing that.
+              Client conversations contain decisions, disclosures and commitments that deserve a clear record. Our mission is to help advisers and compliance teams preserve that context and inspect the evidence behind it.
             </p>
           </div>
         </div>
         
         <div className="bg-muted/30 rounded-2xl p-8 border border-border">
           <p className="text-lg text-foreground leading-relaxed mb-6">
-            <strong>The problem is simple:</strong> CCOs spend hours manually documenting client meetings. 
-            Even then, they're never quite sure their records are "exam ready."
+            <strong>The problem:</strong> Meeting notes, source recordings and supervisory decisions can become disconnected. A later reviewer then has to reconstruct what was said, what changed and why a record was approved.
           </p>
           <p className="text-lg text-foreground leading-relaxed mb-6">
-            <strong>Our solution:</strong> Upload a meeting recording, get a structured audit pack in under 
-            10 minutes. Evidence-linked, version-controlled, and ready for examination.
+            <strong>Our approach:</strong> Connect draft notes to transcript passages, preserve corrections and record CCO sign-off alongside the documentation. AI assists with the draft; your firm remains responsible for its conclusions.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed">
             We're not building AI that replaces compliance officers. We're building tools that make them 
@@ -112,6 +111,16 @@ export default function AboutPage() {
         </div>
       </div>
 
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 className="text-3xl font-bold mb-6">Built for the people responsible for the record</h2>
+        <p className="text-lg text-muted-foreground mb-6">Advisers need useful notes and clear follow-ups. In-house and outsourced CCOs need to inspect the evidence, challenge a draft and preserve their review decisions. ComplyVault brings those tasks into a connected documentation workflow.</p>
+        <p className="text-muted-foreground mb-6">Recording review and documentation are available today. Preparation and live capture are in preview. A documentation pack supports review; it does not certify that advice or a firm is compliant.</p>
+        <div className="flex flex-wrap gap-6 text-vault-green-500 underline">
+          <Link href="/ria-compliance-software">RIA compliance review</Link>
+          <Link href="/ria-meeting-documentation">Meeting documentation</Link>
+          <Link href="/contact">Discuss your workflow</Link>
+        </div>
+      </section>
       {/* Values */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <h2 className="text-3xl font-bold text-foreground text-center mb-12">What We Believe</h2>
@@ -187,6 +196,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </div>
+      <Footer />
     </main>
   )
 }

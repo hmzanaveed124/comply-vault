@@ -141,9 +141,9 @@ US and UK pages have stable URLs in every location. A `?market=us` or
 
 After `npm run build`, start the production server with `npm start` and run
 `npm run test:seo -- http://localhost:3000` in another terminal. The same check
-can run against a deployment URL. It validates every sitemap page, canonical
-host, reciprocal hreflang cluster, JSON-LD syntax, robots file and regional
-routing. Run routing and assessment regression tests with
+can run against a deployment URL. It validates every sitemap page, unique titles, one H1 per page, rendered internal
+links and fragment targets, canonical host, reciprocal hreflang cluster, JSON-LD
+syntax, robots file and regional routing. Run routing and assessment regression tests with
 `npx vitest run tests/market-routing.test.ts src/lib/stack-assessment`.
 
 The solution pages describe their visible content with WebPage structured
