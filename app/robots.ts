@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: ['/', '/_next/static/', '/_next/image'],
-      disallow: ['/api/', '/dashboard/', '/admin/', '/studio/', '/_next/'],
+      // Public framework resources must remain crawlable for page rendering.
+      disallow: ['/api/', '/dashboard/', '/admin/', '/studio/'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

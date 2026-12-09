@@ -121,6 +121,42 @@ const robots = await request('/robots.txt')
 assert.equal(robots.response.status, 200)
 assert(robots.html.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`), 'Robots sitemap host mismatch')
 
+// Check the actual framework URLs emitted by the server, not just allow-list text.
+const publicRules = robots.html.split(/\r?\n/)
+  .map(line => line.match(/^(Allow|Disallow):\s*(\S+)/i))
+  .filter(Boolean)
+  .map(([, directive, path]) => ({ allow: directive.toLowerCase() === 'allow', path }))
+const renderingResources = new Map()
+for (const [url, page] of cache) {
+  for (const [tag] of page.html.matchAll(/<(?:link|script|img)\b[^>]*>/gi)) {
+    const attrs = attributes(tag)
+    const value = attrs.src || attrs.href
+    if (!value) continue
+    const resource = new URL(value, url)
+    if (resource.origin !== canonicalOrigin || !resource.pathname.startsWith('/_next/')) continue
+    const applicable = publicRules.filter(rule => resource.pathname.startsWith(rule.path))
+      .sort((a, b) => b.path.length - a.path.length || Number(b.allow) - Number(a.allow))
+    assert(applicable[0]?.allow ?? true, `Robots blocks rendering resource: ${resource.href}`)
+    const kind = resource.pathname.startsWith('/_next/image') ? 'image' : resource.pathname.split('.').pop()
+    if (!renderingResources.has(kind)) renderingResources.set(kind, resource.pathname + resource.search)
+  }
+}
+assert(renderingResources.has('css') && renderingResources.has('js'), 'Expected rendered CSS and JavaScript resources')
+for (const resource of renderingResources.values()) {
+  const result = await request(resource)
+  assert.equal(result.response.status, 200, `Rendering resource unavailable: ${resource}`)
+}
+
+const archive = cache.get(`${canonicalOrigin}/blog/archive-vs-supervisory-system`)
+assert(archive, 'Archive comparison article missing from sitemap')
+assert(archive.html.includes('id="archive-supervision-questions"'), 'Archive comparison Q&A is not server-rendered')
+assert(archive.html.includes('RIA compliance software to track and document compliance obligations'), 'Archive comparison lacks obligation-tracking guidance')
+for (const [url, page] of cache) {
+  if (url !== `${canonicalOrigin}/blog/archive-vs-supervisory-system`) {
+    assert(!page.html.includes('id="archive-supervision-questions"'), `Article-specific Q&A leaked onto ${url}`)
+  }
+}
+
 for (const path of ['/', '/pricing', '/ria-compliance-software', '/uk', '/uk/pricing', '/uk/fca-compliance-software']) {
   const result = await request(path, { 'x-vercel-ip-country': 'GB', cookie: 'cv_market=uk' })
   assert.equal(result.response.status, 200, `Regional URL changes by location/cookie: ${path}`)
