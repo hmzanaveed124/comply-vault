@@ -6,6 +6,7 @@ import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { BlogCta } from '@/components/blog/BlogCta'
 import { BlogPortableText } from '@/components/blog/BlogPortableText'
+import { ArchiveSupervisionQuestions } from '@/components/blog/ArchiveSupervisionQuestions'
 import { BlogPostCard } from '@/components/blog/BlogPostCard'
 import { JsonLd } from '@/components/blog/JsonLd'
 import { buildBlogPostJsonLd, getPostDisclaimer } from '@/lib/blog/json-ld'
@@ -170,6 +171,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps): Promi
           <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-10 lg:gap-14 items-start">
             <div>
               <BlogPortableText value={post.body} />
+
+              {post.slug === 'archive-vs-supervisory-system' && <ArchiveSupervisionQuestions />}
 
               {(post.sourceUrl || post.sourceLabel) && (
                 <div className="mt-10 rounded-2xl border border-border bg-card p-5">
