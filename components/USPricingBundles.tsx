@@ -42,7 +42,7 @@ export function USPricingBundles() {
           <div className="text-white">
             <p className="text-vault-coral-300 font-semibold mb-4">Try the workflow before you subscribe</p>
             <h2 id="pilot-heading" className="text-3xl sm:text-4xl font-bold mb-5">Your first review cycle, on us.</h2>
-            <p className="text-lg text-white/80 mb-6">A free, guided 14-day pilot for one firm, with up to 5 meeting uploads. We help you set up, review findings and build your first evidence pack.</p>
+            <p className="text-lg text-white/80 mb-6">A free, guided 14-day pilot for one firm, with up to 5 meetings processed. We help you set up, review findings and build your first evidence pack.</p>
             <p className="font-medium mb-4">No card required. No automatic subscription.</p>
             <p className="text-white/80">Request a pilot and we will arrange your start date. Mention Solo, Team or CCO Partner in your message so we can tailor the walkthrough.</p>
           </div>

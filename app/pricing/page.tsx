@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Pricing | Comply Vault - RIA Compliance Software',
-  description: 'RIA compliance review from $99 per firm/month. Team $199/month. CCO Partner $149 per client firm with a 3-firm minimum. Request a free 14-day guided pilot.',
+  description: 'RIA compliance review from $59 per firm/month. Team $199/month. CCO Partner $149 per client firm with a 3-firm minimum. Request a free 14-day guided pilot.',
   alternates: {
     canonical: `${SITE_URL}/pricing`,
     languages: {
