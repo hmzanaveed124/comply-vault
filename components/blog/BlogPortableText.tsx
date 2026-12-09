@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { getImageAlt, getImageUrl } from '@/src/sanity/image'
 import type { SanityImage } from '@/src/sanity/types'
 import type { PortableTextBlock } from '@portabletext/types'
+import { resolveSourceUrl } from '@/lib/blog/source-url'
 
 type BlogPortableTextProps = {
   value: PortableTextBlock[]
@@ -46,10 +47,7 @@ const components: PortableTextComponents = {
     em: ({ children }) => <em className="italic">{children}</em>,
     link: ({ children, value }) => {
       const sourceHref = value?.href as string | undefined
-      // The older Sanity article stores a shortened SEC URL that now returns 404.
-      const href = sourceHref === 'https://www.sec.gov/newsroom/press-releases/2026-73'
-        ? 'https://www.sec.gov/newsroom/press-releases/2026-73-sec-charges-private-fund-adviser-adit-ventures-management-its-ceo-affiliated-general-partners'
-        : sourceHref
+      const href = sourceHref ? resolveSourceUrl(sourceHref) : undefined
       const blank = Boolean(value?.blank)
       return (
         <a
