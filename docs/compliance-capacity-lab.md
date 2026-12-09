@@ -31,7 +31,7 @@ Seventeen model and persistence checks executed successfully in the available Ja
 Run with Node: node --test tests/capacity-model.test.mjs tests/capacity-saved-models.test.mjs
 No local filesystem or browser runtime was available. Vercel successfully compiled, type-checked and generated the initial preview; an authenticated HTTP fetch returned 200 and confirmed calculator output plus three Sanity banners. The final revision is validated through Vercel before handoff. No real enquiry was sent and interactive browser/visual testing remains outstanding.
 Before release: verify desktop/mobile/keyboard/print in a browser, hosted and AJAX form success/error, CAPTCHA enforcement, correct Sanity artwork, and actual pricing. The preview build uses the existing Vercel pipeline. Reproduce locally with npm ci and npm run build.
-Review the existing /roi calculator separately: it retains its prior hard-coded 75% assumptions. This change does not rewrite that existing route.
+The legacy /roi URL permanently redirects to this calculator and is omitted from the sitemap. This keeps one discoverable model with editable, explicitly labelled assumptions.
 
 ## Release
 Review branch: codex/compliance-capacity-model. No production merge is included.

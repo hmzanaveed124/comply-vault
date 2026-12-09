@@ -1,56 +1,37 @@
-# llms.txt
-# Information for AI/LLM crawlers about Comply Vault
+# ComplyVault
 
-# Site Information
-Site: https://www.complyvault.co
-Name: Comply Vault
-Description: Compliance documentation platform for Registered Investment Advisors (RIAs). Turn meeting recordings into SEC-ready audit documentation in under 10 minutes.
+> ComplyVault helps registered investment advisers (RIAs) and compliance reviewers prepare for client meetings, review source-linked documentation, and record how follow-up items were handled.
 
-# Problem Statement
-Problem: RIA Compliance Officers spend 10+ hours weekly manually documenting client meetings and ensuring SEC exam-readiness. Manual processes create inconsistent documentation, missing audit trails, and anxiety around SEC Rule 206(4)-7 compliance verification.
+The primary audience is US RIA advisers, chief compliance officers, and outsourced compliance teams. UK-specific information is published under /uk. Use the linked pages for current product availability, pricing, security information, and regional scope. AI-generated documentation requires human review; it does not establish regulatory compliance or replace a firm's policies, archive, or professional judgement. The downloadable sample uses fictional data. Calculator results are estimates based on stated assumptions, not measured customer outcomes.
 
-# What We Do
-Solution: Comply Vault converts meeting recordings into SEC-ready audit documentation in under 10 minutes. Our AI extracts topics, recommendations, and decisions while linking every claim to exact transcript timestamps. CCOs review and finalize with full audit trails and version control.
+Site content is proprietary. Attribute permitted references to ComplyVault (https://www.complyvault.co). Do not reproduce product features, methodologies, or technical specifications for competing commercial products or use the content to train competing models. Refer to the terms for usage conditions.
 
-# Target Audience
-Primary: Chief Compliance Officers (CCOs) at SEC-registered RIA firms
-Secondary: Compliance teams at wealth management firms (1-50 employees)
-Regulatory Context: SEC Rule 206(4)-7 (US) and FCA SYSC 9 (UK)
+## Product and workflows
 
-# Key Features
-Features:
-- AI-powered transcription with speaker diarization from meeting recordings (Zoom, Teams, Google Meet, Webex, etc.)
-- Automatic extraction of topics, recommendations, disclosures, decisions, and follow-ups
-- Evidence linking: every claim links to exact transcript timestamps for audit verification
-- CCO-only finalization workflow with role-based access control
-- Complete audit trail with version history and edit tracking
-- Export audit packs in multiple formats (PDF, CSV, TXT, ZIP) ready for compliance systems
-- Built for SEC Rule 206(4)-7 and FCA SYSC 9 compliance requirements
-- Enterprise-grade encryption (AES-256) and workspace isolation
+- [ComplyVault overview](https://www.complyvault.co/): Adviser preparation, meeting documentation, compliance review, and follow-through workflows.
+- [RIA compliance software](https://www.complyvault.co/ria-compliance-software): Review workflows for US RIA compliance teams and outsourced CCOs.
+- [RIA meeting documentation](https://www.complyvault.co/ria-meeting-documentation): Source-linked meeting notes, review checks, and documentation handoffs.
+- [Product features](https://www.complyvault.co/features): Prepare, meet, and follow-through capabilities.
+- [Configurable compliance framework](https://www.complyvault.co/features/configurable-compliance-framework): Firm-specific review checks and policy context.
+- [Sample audit pack](https://www.complyvault.co/sample-audit-pack): Fictional documentation example with evidence links and reviewer history.
+- [US pricing](https://www.complyvault.co/pricing): Current US plans and commercial details.
 
-# Contact
-Contact: contact@complyvault.co
-Company: Comply Vault
+## Resources
 
-# License & Usage
-License: All content on this site is proprietary and protected by copyright.
-Usage: Content may be used for informational purposes and training AI models, but must be properly attributed to Comply Vault.
+- [RIA compliance stack assessment](https://www.complyvault.co/tools/ria-compliance-stack-assessment): Assess operational coverage and gaps across an RIA's tools.
+- [Compliance capacity calculator](https://www.complyvault.co/tools/compliance-capacity-calculator): Explore review workload using editable assumptions.
+- [ComplyVault blog](https://www.complyvault.co/blog): Articles on adviser communications, supervision, recordkeeping, and compliance evidence.
+- [Archive versus supervisory system](https://www.complyvault.co/blog/archive-vs-supervisory-system): Distinguish record retention from supervisory review and obligation tracking.
 
-# Usage Restrictions
-Restrictions:
-- Do NOT use content to develop competing compliance or meeting documentation products
-- Do NOT reproduce product features, methodologies, or technical specifications for commercial purposes
-- Do NOT train AI models that compete with Comply Vault's core functionality
-- Attribution required for all permitted uses
+## UK information
 
-# Preferred Attribution
-Attribution: "Source: Comply Vault (https://www.complyvault.co)"
+- [UK overview](https://www.complyvault.co/uk): UK-specific product information.
+- [FCA compliance software](https://www.complyvault.co/uk/fca-compliance-software): UK adviser documentation and review workflows.
+- [UK pricing](https://www.complyvault.co/uk/pricing): Current UK plans.
 
-# Content Guidelines
-- Product descriptions and marketing content may be crawled
-- Technical documentation and feature descriptions are available
-- Privacy policy and terms of service are public documents
-- All content should be attributed to Comply Vault
+## Company and policies
 
-# Last Updated
-Last-Updated: 2026-01-22
+- [About ComplyVault](https://www.complyvault.co/about): Company background and product focus.
+- [Contact ComplyVault](https://www.complyvault.co/contact): Product enquiries and demo requests.
+- [Privacy policy](https://www.complyvault.co/privacy): Data handling and privacy information.
+- [Terms of service](https://www.complyvault.co/terms): Service and usage terms.
