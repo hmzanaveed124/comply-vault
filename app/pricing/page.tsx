@@ -1,15 +1,14 @@
 import { Metadata } from 'next'
-import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
-import { PricingCards } from '@/components/PricingCards'
+import { USPricingBundles } from '@/components/USPricingBundles'
 import { usPricingContent } from '@/src/content/us/pricing'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Pricing | Comply Vault - RIA Compliance Software',
-  description: 'Flexible plans for RIA firms of every size. Essentials, Professional, and Enterprise tiers. No hidden fees.',
+  description: 'RIA compliance review from $99 per firm/month. Team $199/month. CCO Partner $149 per client firm with a 3-firm minimum. Request a free 14-day guided pilot.',
   alternates: {
     canonical: `${SITE_URL}/pricing`,
     languages: {
@@ -40,7 +39,7 @@ export default async function PricingPage() {
         </div>
 
         {/* Pricing Cards */}
-        <PricingCards defaultCurrency="usd" market="us" />
+        <USPricingBundles />
 
         {/* FAQ Section */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -81,7 +80,6 @@ export default async function PricingPage() {
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl hover:bg-primary/90 transition-colors"
                 >
                   Contact Sales
-                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

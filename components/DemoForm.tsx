@@ -27,7 +27,8 @@ const firmSizes = [
 // For production, create a site at Cloudflare Turnstile dashboard
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA'
 
-export function DemoForm({ description = 'See how ComplyVault can transform your compliance workflow' }: { description?: string }) {
+export function DemoForm({ description = 'See how ComplyVault can transform your compliance workflow', requestType = 'demo' }: { description?: string; requestType?: 'demo' | 'pilot' }) {
+  const requestLabel = requestType === 'pilot' ? 'Pilot' : 'Demo'
   const [formData, setFormData] = useState<FormData>({
     firstName: '',
     lastName: '',
@@ -106,7 +107,8 @@ export function DemoForm({ description = 'See how ComplyVault can transform your
           company: formData.company,
           firmSize: formData.firmSize,
           message: formData.message,
-          _subject: `Demo Request from ${formData.firstName} at ${formData.company}`,
+          _subject: `${requestLabel} Request from ${formData.firstName} at ${formData.company}`,
+          requestType,
           'cf-turnstile-response': captchaToken,
         }),
       })
@@ -131,7 +133,7 @@ export function DemoForm({ description = 'See how ComplyVault can transform your
         </div>
         <h3 className="text-2xl font-bold text-white mb-3">Thank You!</h3>
         <p className="text-white/80 mb-6">
-          We've received your demo request. Our team will reach out within 24 hours to schedule a personalized walkthrough.
+          We've received your {requestType} request. Our team will reach out within 24 hours to {requestType === 'pilot' ? 'arrange your free 14-day pilot.' : 'schedule a personalized walkthrough.'}
         </p>
         <div className="flex items-center justify-center gap-2 text-vault-coral-300 text-sm">
           <Calendar className="w-4 h-4" />
@@ -144,7 +146,7 @@ export function DemoForm({ description = 'See how ComplyVault can transform your
   return (
     <form onSubmit={handleSubmit} className="bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/20">
       <div className="text-center mb-8">
-        <h3 className="text-2xl font-bold text-white mb-2">Book a Demo</h3>
+        <h3 className="text-2xl font-bold text-white mb-2">{requestType === 'pilot' ? 'Request your free pilot' : 'Book a Demo'}</h3>
         <p className="text-white/70">{description}</p>
       </div>
 
@@ -315,7 +317,7 @@ export function DemoForm({ description = 'See how ComplyVault can transform your
             </>
           ) : (
             <>
-              Book My Demo
+              {requestType === 'pilot' ? 'Request My Free Pilot' : 'Book My Demo'}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </>
           )}
