@@ -29,7 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/features/configurable-compliance-framework',
     '/tools/ria-compliance-stack-assessment',
     '/tools/compliance-capacity-calculator',
-    '/roi',
     '/sample-audit-pack',
     '/about',
     '/contact',

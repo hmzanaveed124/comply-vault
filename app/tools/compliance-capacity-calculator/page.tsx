@@ -5,7 +5,7 @@ import CapacityLab from './capacity-lab'
 
 export const revalidate = 3600
 export const metadata: Metadata = {
- title: 'How much review time could your team reclaim? | ComplyVault Capacity Lab',
+ title: 'Compliance Capacity Calculator | ComplyVault',
  description: 'Explore your review workload, evidence coverage and first-year capacity with a transparent, interactive ComplyVault model.',
  alternates: { canonical: '/tools/compliance-capacity-calculator' },
  openGraph: {title:'How much review time could your team reclaim?',description:'Build and save an inspectable compliance capacity case using your own workload.',type:'website'},

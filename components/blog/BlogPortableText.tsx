@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { getImageAlt, getImageUrl } from '@/src/sanity/image'
 import type { SanityImage } from '@/src/sanity/types'
 import type { PortableTextBlock } from '@portabletext/types'
+import { resolveSourceUrl } from '@/lib/blog/source-url'
 
 type BlogPortableTextProps = {
   value: PortableTextBlock[]
@@ -45,7 +46,8 @@ const components: PortableTextComponents = {
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
     link: ({ children, value }) => {
-      const href = value?.href as string | undefined
+      const sourceHref = value?.href as string | undefined
+      const href = sourceHref ? resolveSourceUrl(sourceHref) : undefined
       const blank = Boolean(value?.blank)
       return (
         <a

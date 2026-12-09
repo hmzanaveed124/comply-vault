@@ -10,6 +10,7 @@ import { ArchiveSupervisionQuestions } from '@/components/blog/ArchiveSupervisio
 import { BlogPostCard } from '@/components/blog/BlogPostCard'
 import { JsonLd } from '@/components/blog/JsonLd'
 import { buildBlogPostJsonLd, getPostDisclaimer } from '@/lib/blog/json-ld'
+import { resolveSourceUrl } from '@/lib/blog/source-url'
 import { SITE_URL } from '@/lib/site'
 import {
   getAllPostSlugs,
@@ -179,7 +180,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps): Promi
                   <p className="text-sm font-semibold text-foreground mb-1">Source</p>
                   {post.sourceUrl ? (
                     <a
-                      href={post.sourceUrl}
+                      href={resolveSourceUrl(post.sourceUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm text-vault-green-600 dark:text-vault-green-400 hover:underline break-all"

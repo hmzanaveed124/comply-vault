@@ -15,7 +15,7 @@ import {
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Sample Audit Pack | Comply Vault',
+  title: 'RIA Audit Pack Example & Evidence Files | ComplyVault',
   description: 'See a real example of Comply Vault\'s SEC exam-ready audit pack including structured compliance notes, evidence maps, version history, and full transcripts.',
   keywords: ['audit pack example', 'compliance documentation sample', 'RIA audit trail', 'SEC exam documentation'],
   authors: [{ name: 'Comply Vault' }],
@@ -227,7 +227,7 @@ export default function SampleAuditPackPage() {
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
               <Button href="/ria-compliance-software" variant="outline" size="lg">
-                Learn More
+                Explore RIA Compliance Software
               </Button>
             </div>
           </div>

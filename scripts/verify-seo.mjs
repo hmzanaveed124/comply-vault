@@ -79,6 +79,7 @@ assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs')
 for (const url of urls) {
   assert(!/^\/(?:api|studio|admin|checkout)(?:\/|$)/.test(new URL(url).pathname), `Private page in sitemap: ${url}`)
   assert.notEqual(new URL(url).pathname, '/fca-compliance-software', 'Redirected FCA alias in sitemap')
+  assert.notEqual(new URL(url).pathname, '/roi', 'Legacy ROI redirect in sitemap')
   await readPage(url)
 }
 
@@ -95,13 +96,18 @@ for (const [url, page] of cache) {
 // Inspect actual rendered links, including navigation, blog content and CTAs.
 // Cache target requests so shared navigation is checked once, not per page.
 const linkErrors = []
+const incoming = new Map(urls.map(url => [new URL(url).pathname, new Set()]))
 const targets = new Map([...cache].map(([url, page]) => [new URL(url).pathname, Promise.resolve({ status: 200, html: page.html })]))
 for (const [source, page] of cache) {
-  for (const [tag] of page.html.matchAll(/<a\b[^>]*>/gi)) {
+  for (const [element, tag, body] of page.html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)) {
     const href = attributes(tag).href
     if (!href) continue
+    const label = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    assert(!/^(?:click here|here|read more|learn more|more)$/i.test(label), `Non-descriptive link: ${source} → ${href}`)
+    assert(!element.includes('href="https://www.sec.gov/newsroom/press-releases/2026-73"'), `Broken SEC citation: ${source}`)
     const target = new URL(href, source)
     if (target.origin !== canonicalOrigin) continue
+    if (target.pathname !== new URL(source).pathname) incoming.get(target.pathname)?.add(source)
     if (!targets.has(target.pathname)) {
       targets.set(target.pathname, request(target.pathname).then(({ response, html }) => ({ status: response.status, html })))
     }
@@ -116,6 +122,30 @@ for (const [source, page] of cache) {
 }
 
 assert.deepEqual(linkErrors, [], 'Internal link errors')
+for (const [path, sources] of incoming) {
+  assert(sources.size >= 2, `Fewer than two referring pages: ${path} (${sources.size})`)
+}
+
+// Validate the crawler index structure and every listed destination against rendered pages.
+const llms = await request('/llms.txt')
+assert.equal(llms.response.status, 200, 'llms.txt must be directly accessible')
+assert(llms.response.headers.get('content-type')?.includes('text/plain'), 'llms.txt must be plain text')
+assert.equal([...llms.html.matchAll(/^# /gm)].length, 1, 'llms.txt must have one project H1')
+assert(llms.html.startsWith('# ComplyVault\n\n> '), 'llms.txt must open with project name and summary')
+const fileLists = llms.html.split(/^## .+$/gm).slice(1)
+assert(fileLists.length > 0, 'llms.txt must provide resource sections')
+for (const list of fileLists) {
+  const entries = list.trim().split(/\n/).filter(Boolean)
+  assert(entries.length > 0 && entries.every(line => /^- \[[^\]]+\]\(https:\/\/www\.complyvault\.co\/[^)]*\): .+/.test(line)), 'Invalid llms.txt resource list')
+  for (const entry of entries) {
+    const destination = entry.match(/\]\(([^)]+)\)/)[1]
+    assert(cache.has(destination), `llms.txt destination absent from sitemap: ${destination}`)
+  }
+}
+
+const roi = await request('/roi')
+assert.equal(roi.response.status, 308, 'Legacy ROI URL must permanently redirect')
+assert.equal(new URL(roi.response.headers.get('location'), base).pathname, '/tools/compliance-capacity-calculator')
 
 const robots = await request('/robots.txt')
 assert.equal(robots.response.status, 200)
@@ -165,4 +195,4 @@ for (const path of ['/', '/pricing', '/ria-compliance-software', '/uk', '/uk/pri
 const alias = await request('/fca-compliance-software')
 assert.equal(alias.response.status, 308, 'Legacy FCA URL should redirect permanently')
 assert.equal(new URL(alias.response.headers.get('location'), base).pathname, '/uk/fca-compliance-software')
-console.log(`SEO verification passed: ${urls.length} sitemap pages; unique titles, single H1s, internal links and anchors, canonical URLs, reciprocal language links, JSON-LD, robots and regional routing.`)
+console.log(`SEO verification passed: ${urls.length} sitemap pages; unique titles, single H1s, descriptive links, two referring pages per URL, internal links and anchors, canonical URLs, reciprocal language links, JSON-LD, robots, llms.txt and regional/legacy routing.`)
